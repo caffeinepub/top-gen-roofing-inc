@@ -1,0 +1,128 @@
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0.98 0.003 260;
+    --foreground: 0.18 0.03 255;
+    --card: 1 0 0;
+    --card-foreground: 0.18 0.03 255;
+    --popover: 1 0 0;
+    --popover-foreground: 0.18 0.03 255;
+    --primary: 0.22 0.065 255;
+    --primary-foreground: 0.99 0 0;
+    --accent: 0.65 0.165 55;
+    --accent-foreground: 0.1 0.02 255;
+    --secondary: 0.94 0.01 255;
+    --secondary-foreground: 0.22 0.065 255;
+    --muted: 0.94 0.01 255;
+    --muted-foreground: 0.45 0.04 255;
+    --destructive: 0.55 0.2 25;
+    --destructive-foreground: 0.99 0 0;
+    --border: 0.88 0.02 255;
+    --input: 0.88 0.02 255;
+    --ring: 0.22 0.065 255;
+    --radius: 0.5rem;
+    --chart-1: 0.65 0.165 55;
+    --chart-2: 0.22 0.065 255;
+    --chart-3: 0.55 0.1 200;
+    --chart-4: 0.75 0.1 145;
+    --chart-5: 0.45 0.08 30;
+    --sidebar: 0.22 0.065 255;
+    --sidebar-foreground: 0.99 0 0;
+    --sidebar-primary: 0.65 0.165 55;
+    --sidebar-primary-foreground: 0.1 0.02 255;
+    --sidebar-accent: 0.28 0.06 255;
+    --sidebar-accent-foreground: 0.99 0 0;
+    --sidebar-border: 0.3 0.05 255;
+    --sidebar-ring: 0.65 0.165 55;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Plus Jakarta Sans", sans-serif;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: "Playfair Display", serif;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.section-padding {
+  @apply py-20 px-4 md:px-8 lg:px-16;
+}
+
+.hero-overlay {
+  background: linear-gradient(
+    to bottom,
+    oklch(0.12 0.04 255 / 0.75) 0%,
+    oklch(0.08 0.05 255 / 0.88) 100%
+  );
+}
+
+.star-gold {
+  color: oklch(0.8 0.18 80);
+}
+
+.review-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.review-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px oklch(0.22 0.065 255 / 0.12);
+}
+
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+}
+.gallery-item img {
+  transition: transform 0.4s ease;
+}
+.gallery-item:hover img {
+  transform: scale(1.05);
+}
+.gallery-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    oklch(0.1 0.04 255 / 0.85) 0%,
+    oklch(0.1 0.04 255 / 0) 50%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.gallery-item:hover .gallery-overlay {
+  opacity: 1;
+}
+.gallery-label {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 1rem;
+  color: white;
+  transform: translateY(8px);
+  opacity: 0;
+  transition: all 0.3s ease;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-weight: 600;
+}
+.gallery-item:hover .gallery-label {
+  transform: translateY(0);
+  opacity: 1;
+}
